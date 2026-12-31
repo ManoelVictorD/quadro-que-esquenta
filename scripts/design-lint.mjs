@@ -1,0 +1,1 @@
+import {readFileSync} from "node:fs"; const css=readFileSync("src/styles.css","utf8"); const vars=(css.match(/--[a-z0-9-]+:/g)||[]).length; if(vars<5){console.error("tokens insuficientes");process.exit(1);} if(/0a1628|00d4b8/i.test(css)){console.error("paleta proibida");process.exit(1);} console.log("design-lint OK: "+vars+" tokens, sem paleta da consultoria");

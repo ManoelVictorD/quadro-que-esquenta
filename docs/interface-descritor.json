@@ -1,0 +1,11 @@
+{
+  "projeto": "quadro-que-esquenta",
+  "layout": "painel-eletrico",
+  "paleta": [
+    "#1c1410",
+    "#ff7a1a",
+    "#ffd23f"
+  ],
+  "tipografia": "'Arial Black', sans-serif",
+  "tipo_modelo": "referencia do tipo"
+}

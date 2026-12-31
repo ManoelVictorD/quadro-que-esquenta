@@ -1,0 +1,22 @@
+{
+  "name": "quadro-que-esquenta",
+  "version": "1.0.0",
+  "description": "Simulador e firmware ESP32 que vigiam corrente e temperatura do quadro elétrico e avisam antes de o disjuntor cair, com plano de alívio de carga.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test tests/core.test.mjs",
+    "lint": "node scripts/lint.mjs",
+    "check:frescor": "node scripts/check-frescor.mjs",
+    "fuzz": "node scripts/fuzz.mjs",
+    "perf-budget": "node scripts/perf-budget.mjs",
+    "links": "node scripts/verificar-links.mjs",
+    "design-lint": "node scripts/design-lint.mjs",
+    "build": "node scripts/build.mjs",
+    "mutation": "node scripts/mutation-check.mjs"
+  }
+}

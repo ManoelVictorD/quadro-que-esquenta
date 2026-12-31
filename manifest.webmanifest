@@ -1,0 +1,9 @@
+{
+  "name": "Quadro que esquenta",
+  "short_name": "Quadro que esquenta",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#1c1410",
+  "theme_color": "#ff7a1a",
+  "lang": "pt-BR"
+}

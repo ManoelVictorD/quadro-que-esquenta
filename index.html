@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadro que esquenta - Simulador e firmware ESP32 que vigiam corrente e temperatura do quadro elétrico </title><meta name="description" content="Simulador e firmware ESP32 que vigiam corrente e temperatura do quadro elétrico e avisam antes de o disjuntor cair, com plano de alívio de carga.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'">
+<link rel="stylesheet" href="src/styles.css"><link rel="manifest" href="manifest.webmanifest"></head>
+<body class="layout-painel-elétrico">
+<header class="hero"><span class="selo">IoT - lote 29/12/2026</span><h1>Quadro que esquenta</h1><p>Simulador e firmware ESP32 que vigiam corrente e temperatura do quadro elétrico e avisam antes de o disjuntor cair, com plano de alívio de carga.</p></header>
+<main><section class="card"><h2>Use agora</h2><p id="estado" role="status">Preencha e análise. Tudo roda no seu aparelho, sem enviar dado para servidor.</p>
+<form id="form"></form><button id="exportar" class="sec" type="button">Exportar resultado em JSON</button><button id="limpar" class="sec" type="button">Apagar histórico local</button></section>
+<section id="resultado" class="card"><h2>Resultado</h2><p>A análise aparece aqui, com explicação em linguagem simples e próximos passos.</p></section>
+<section class="card"><h2>Por que existe</h2><p>Alerta vermelho de calor prorrogado em 27/12/2026 até 29/12 às 23h59 para 1.940 municípios e 98,2 milhões de pessoas, com ar-condicionado no máximo e quadro elétrico aquecendo sem aviso antes de o disjuntor cair (nota do painel).</p><p>Fonte e data declaradas em <a href="data/fonte.json">data/fonte.json</a>. Recorte honesto: o que a fonte não pública aparece como não publicado ou null, nunca como zero inventado. Ferramenta educativa, não substitui orientação profissional da área.</p></section>
+</main><footer>quadro-que-esquenta - código aberto MIT - feito no Brasil</footer><script type="module" src="src/app.js"></script></body></html>

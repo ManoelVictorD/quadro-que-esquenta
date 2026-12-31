@@ -1,0 +1,1 @@
+import {readFileSync} from "node:fs"; const f=JSON.parse(readFileSync("data/fonte.json","utf8")); const hoje=new Date().toISOString().slice(0,10); if(hoje>f.valido_ate){console.error("dados vencidos em "+f.valido_ate); process.exit(1);} console.log("frescor OK até "+f.valido_ate);

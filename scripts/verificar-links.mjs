@@ -1,0 +1,1 @@
+import {readFileSync,existsSync} from "node:fs"; const html=readFileSync("index.html","utf8"); const refs=[...html.matchAll(/(?:href|src)="([^"#]+)"/g)].map(m=>m[1]).filter(x=>!x.startsWith("http")); let ok=0; for(const r of refs){ if(!existsSync(r)){console.error("link quebrado "+r); process.exit(1);} ok++; } console.log("links OK: "+ok);

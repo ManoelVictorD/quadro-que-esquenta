@@ -1,0 +1,4 @@
+# Quadro que esquenta
+
+Simulador e firmware ESP32 que vigiam corrente e temperatura do quadro elétrico e avisam antes de o disjuntor cair, com plano de alívio de carga.
+Fonte e recorte em data/fonte.json. Licença MIT.

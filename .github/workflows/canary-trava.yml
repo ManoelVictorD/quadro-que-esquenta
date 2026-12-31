@@ -1,0 +1,16 @@
+name: Canary trava (A49)
+on: {push: {branches: [main]}, pull_request: {branches: [main]}, workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  canary-trava:
+    name: canary-trava
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: {persist-credentials: false}
+      - name: Conferir canario nos dois arquivos sem acessa-lo
+        run: |
+          padrao='https://([a-z0-9]+\.)?canarytokens\.com/'
+          for arquivo in README.md THREAT-MODEL.md; do grep -Eq "$padrao" "$arquivo" || { echo "canario ausente em $arquivo"; exit 1; }; done
+          echo "A49 OK"

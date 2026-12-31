@@ -1,0 +1,9 @@
+{
+  "projeto": "quadro-que-esquenta",
+  "tipo": "IoT",
+  "dor": "Alerta vermelho de calor prorrogado em 27/12/2026 até 29/12 às 23h59 para 1.940 municípios e 98,2 milhões de pessoas, com ar-condicionado no máximo e quadro elétrico aquecendo sem aviso antes de o disjuntor cair (nota do painel).",
+  "atualizado_em": "2026-12-31",
+  "valido_ate": "2027-01-30",
+  "recorte": "Fatos da nota do painel e da analise de mercado de 27/12/2026. O que a fonte nao publica e null ou nao publicado, nunca zero inventado.",
+  "linha_panel": 3981
+}
