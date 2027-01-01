@@ -1,1 +1,19 @@
+# CODEOWNERS do quadro-que-esquenta (baseline A70): configuracao de
+# agente e IDE tem dono explicito, assim como workflows, firmware e
+# os gates que provam os limiares do quadro eletrico.
 * @ManoelVictorD
+/.github/workflows/ @ManoelVictorD
+/.github/CODEOWNERS @ManoelVictorD
+/.github/dependabot.yml @ManoelVictorD
+/.claude/ @ManoelVictorD
+/.gemini/ @ManoelVictorD
+/.cursor/ @ManoelVictorD
+/.vscode/ @ManoelVictorD
+/firmware/ @ManoelVictorD
+/src/ @ManoelVictorD
+/data/ @ManoelVictorD
+/tests/ @ManoelVictorD
+/scripts/ @ManoelVictorD
+/tools-visual/ @ManoelVictorD
+/SECURITY.md @ManoelVictorD
+/THREAT-MODEL.md @ManoelVictorD

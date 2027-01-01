@@ -1,24 +1,116 @@
 name: CI
-on: [push, pull_request, workflow_dispatch]
-permissions: {contents: read}
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
 concurrency:
-  group: "ci-${{ github.ref }}"
+  group: ci-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   qualidade:
-    name: qualidade
+    name: Testes, cobertura, mutacao e contrato do quadro
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-        with: {persist-credentials: false}
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with: {node-version: 24.24.0}
+        with:
+          node-version: 24.24.0
       - run: npm test
       - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run coverage
+      - run: npm run mutation
+      - run: npm run contrato-dados
       - run: npm run check:frescor
       - run: npm run fuzz
       - run: npm run perf-budget
-      - run: npm run links
       - run: npm run design-lint
-      - run: python3 -m compileall -q scripts src 2>/dev/null || true
+      - run: npm run falha-rede
+  dep-audit:
+    name: Auditoria de dependencias (npm audit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24.24.0
+      - name: npm audit das ferramentas visuais
+        run: npm audit --prefix tools-visual --audit-level=high
+  sbom:
+    name: SBOM (CycloneDX)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24.24.0
+      - run: npm ci --ignore-scripts --prefix tools-visual
+      - name: Gerar SBOM CycloneDX das ferramentas visuais
+        working-directory: tools-visual
+        run: npm sbom --sbom-format cyclonedx > ../sbom.cdx.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: sbom-cyclonedx
+          path: sbom.cdx.json
+          retention-days: 90
+  console-check:
+    name: Console silencioso (console-check) e gate visual
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24.24.0
+      - run: npm ci --ignore-scripts --prefix tools-visual
+      - name: Confirmar Chrome do runner
+        run: command -v google-chrome || command -v chromium || { echo "Chrome nao encontrado no runner"; exit 1; }
+      - name: console-check
+        env:
+          CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
+        run: npm run console-check
+      - name: Gate visual com axe e baselines
+        env:
+          CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
+        run: npm run gate-visual
+  firmware:
+    name: Firmware ESP32 (PlatformIO)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12.16"
+      - run: pip install platformio==6.2.0
+      - name: Build do firmware com watchdog
+        working-directory: firmware
+        run: pio run -e esp32dev

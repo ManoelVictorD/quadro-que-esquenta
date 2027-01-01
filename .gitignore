@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+reports/
+.pio/
+firmware/.pio/
+*.log
+.DS_Store
+sbom.cdx.json
+report_*.json
+report_*.md

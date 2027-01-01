@@ -1,0 +1,17 @@
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.28.0
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: lint-quadro
+        name: lint e contrato de tipos do quadro
+        entry: node scripts/lint.mjs
+        language: system
+        pass_filenames: false
+      - id: contrato-fonte
+        name: contrato de dados de data/fonte.json
+        entry: node scripts/contrato-dados.mjs
+        language: system
+        pass_filenames: false

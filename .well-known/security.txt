@@ -1,0 +1,4 @@
+Contact: https://github.com/ManoelVictorD/quadro-que-esquenta/security/advisories/new
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: pt, en
+Canonical: https://manoelvictord.github.io/quadro-que-esquenta/.well-known/security.txt
