@@ -11,8 +11,12 @@ function campo(c) {
   if (c.padrão !== undefined) el.value = c.padrão;
   wrap.append(el); return wrap;
 }
-for (const c of CONFIG.campos) form.append(campo(c));
-const btn = document.createElement("button"); btn.type = "submit"; btn.textContent = "Analisar agora"; form.append(btn);
+// Campos ja vem no HTML estatico (sem salto de layout na abertura);
+// o script so monta se o formulario chegar vazio.
+if (!form.children.length) {
+  for (const c of CONFIG.campos) form.append(campo(c));
+  const btn = document.createElement("button"); btn.type = "submit"; btn.textContent = "Analisar agora"; form.append(btn);
+}
 let último = null;
 function definirEstado(nome, texto, ocupado = false) {
   estado.dataset.estado = nome; estado.setAttribute("aria-busy", String(ocupado)); estado.textContent = texto;

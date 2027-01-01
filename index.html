@@ -7,8 +7,8 @@
 <a class="pular" href="#form">Pular para o simulador</a>
 <header class="hero"><span class="selo">IoT no quadro elétrico</span><h1>Quadro que esquenta</h1><p>Simulador e firmware ESP32 que vigiam corrente e temperatura do quadro elétrico e avisam antes de o disjuntor cair, com plano de alívio de carga.</p></header>
 <main><section class="card" aria-labelledby="titulo-uso"><h2 id="titulo-uso">Use agora</h2>
-<p id="estado" role="status" aria-live="polite" aria-busy="true" data-estado="carregando">Carregando os campos do quadro. Um instante.</p>
-<form id="form" novalidate></form>
+<p id="estado" role="status" aria-live="polite" aria-busy="true" data-estado="carregando">Preencha e analise. Tudo roda no seu aparelho, sem enviar dado para servidor.</p>
+<form id="form" novalidate><div><label for="f-corrente">Corrente atual em ampères</label><input id="f-corrente" name="corrente" type="number" min="0" step="any" inputmode="decimal" value="54"></div><div><label for="f-limite">Limite do disjuntor geral em ampères</label><input id="f-limite" name="limite" type="number" min="1" step="any" inputmode="decimal" value="63"></div><div><label for="f-temperatura">Temperatura do quadro em graus</label><input id="f-temperatura" name="temperatura" type="number" min="-10" max="150" step="any" inputmode="decimal" value="58"></div><div><label for="f-ar">Aparelhos de ar ligados</label><input id="f-ar" name="ar" type="number" min="0" step="any" inputmode="decimal" value="3"></div><button type="submit">Analisar agora</button></form>
 <p id="erro" class="erro" role="alert" hidden></p>
 <button id="exportar" class="sec" type="button">Exportar resultado em JSON</button><button id="limpar" class="sec" type="button">Limpar resultado e histórico local</button></section>
 <section id="resultado" class="card" data-estado="vazio" aria-labelledby="titulo-resultado"><h2 id="titulo-resultado">Resultado</h2><p id="vazio">Nenhuma análise ainda. Informe corrente, limite do disjuntor, temperatura e aparelhos de ar ligados para ver o nível do quadro e o alívio necessário.</p></section>
