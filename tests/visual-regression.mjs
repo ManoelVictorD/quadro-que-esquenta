@@ -45,10 +45,13 @@ try {
     await paginaCarregando.goto(url, { waitUntil: "load" });
     const carregando = await paginaCarregando.evaluate(() => {
       const el = document.getElementById("estado");
-      return { estado: el.dataset.estado, busy: el.getAttribute("aria-busy"), texto: el.textContent };
+      return { estado: el.dataset.estado, busy: el.getAttribute("aria-busy"), texto: el.textContent,
+        campos: document.querySelectorAll("#form input").length };
     });
-    ok(carregando.estado === "carregando" && carregando.busy === "true" && /Carregando/.test(carregando.texto),
-      `${nome}: estado carregando visivel com aria-busy`);
+    // Sem o script os campos ja estao no HTML (nada salta quando ele
+    // chega) e o estado segue carregando com aria-busy ate ele ligar.
+    ok(carregando.estado === "carregando" && carregando.busy === "true" && carregando.campos === 4,
+      `${nome}: estado carregando com aria-busy e campos ja no HTML`);
     await paginaCarregando.close();
 
     const contexto = await navegador.newContext({ viewport: { width: largura, height: altura }, reducedMotion: "reduce", bypassCSP: true });
